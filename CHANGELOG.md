@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.7.0] - 2026-12-11
+
+### Added
+
+- `LinkTable` ends each row with a ⋯ menu of the link's actions, in a fixed order: Copy URL, Open link, QR code, Duplicate, View analytics, Edit, then Delete in red after a divider. Copy URL and Open link are always there; the others show when the host passes `onShowQrCode`, `onDuplicate`, `onViewAnalytics`, `onEdit` or `onDelete`. `canEdit` can leave Edit out for a given link. The menu is rendered into `document.body`, opens upward when there is no room below, and closes on Escape, an outside click or scrolling; the arrow keys move between items.
+- `LinkDetail`'s QR section carries `data-link-detail-section="qr"`, so a host can scroll to it.
+
+### Changed
+
+- `LinkTable` rows no longer show Open and View analytics icons beside the short URL; both are in the row menu. The Copy icon stays.
+
 ## [3.6.1] - 2026-11-25
 
 ### Fixed

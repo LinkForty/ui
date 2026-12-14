@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { Link } from '../types';
-import { Copy, ExternalLink, Target, BarChart3 } from 'lucide-react';
+import { Copy, ExternalLink, Target, BarChart3, QrCode, Files, Pencil, Trash2 } from 'lucide-react';
 import { format } from 'date-fns';
 import { projectPillClasses } from '../constants/projectColors';
 import { DEFAULT_SHORTLINK_ORIGIN } from '../constants/shortlink';
 import { shortUrlForms } from '../utils/shortUrl';
+import { LinkRowMenu, type LinkRowMenuItem } from './LinkRowMenu';
 
 /** A link's results for a period, as the host app computed them. */
 export interface LinkResultFigures {
@@ -32,10 +33,17 @@ interface LinkTableProps {
    */
   onInspect?: (link: Link) => void;
   /**
-   * Renders an Analytics icon in the action column that links to analytics
-   * filtered for this link. Omit to hide.
+   * Each row ends with a ⋯ menu: Copy URL, Open link, QR code, Duplicate, View
+   * analytics, Edit, then Delete in red. Copy URL and Open link are always there;
+   * every other item shows only when its callback is given.
    */
   onViewAnalytics?: (link: Link) => void;
+  onShowQrCode?: (link: Link) => void;
+  onDuplicate?: (link: Link) => void;
+  /** Return false to leave Edit out for that link, e.g. an archived one. */
+  canEdit?: (link: Link) => boolean;
+  onEdit?: (link: Link) => void;
+  onDelete?: (link: Link) => void;
   customDomain?: string;
   /**
    * Hostnames that belong to the workspace. On these, a templated link is shown
@@ -65,6 +73,11 @@ export function LinkTable({
   links,
   onInspect,
   onViewAnalytics,
+  onShowQrCode,
+  onDuplicate,
+  canEdit,
+  onEdit,
+  onDelete,
   customDomain,
   ownHosts,
   selectedIds,
@@ -92,6 +105,19 @@ export function LinkTable({
     // Per-link assigned domain wins, then the org default, then the platform default.
     const host = customDomain || defaultDomain;
     return shortUrlForms(link, host ? `https://${host}` : DEFAULT_SHORTLINK_ORIGIN, ownHosts).primary;
+  };
+
+  const menuItems = (link: Link): LinkRowMenuItem[] => {
+    const items: LinkRowMenuItem[] = [
+      { label: 'Copy URL', icon: Copy, onSelect: () => handleCopyLink(link) },
+      { label: 'Open link', icon: ExternalLink, onSelect: () => window.open(getShortUrl(link), '_blank', 'noopener,noreferrer') },
+    ];
+    if (onShowQrCode) items.push({ label: 'QR code', icon: QrCode, onSelect: () => onShowQrCode(link) });
+    if (onDuplicate) items.push({ label: 'Duplicate', icon: Files, onSelect: () => onDuplicate(link) });
+    if (onViewAnalytics) items.push({ label: 'View analytics', icon: BarChart3, onSelect: () => onViewAnalytics(link) });
+    if (onEdit && (canEdit?.(link) ?? true)) items.push({ label: 'Edit', icon: Pencil, onSelect: () => onEdit(link) });
+    if (onDelete) items.push({ label: 'Delete', icon: Trash2, onSelect: () => onDelete(link), danger: true });
+    return items;
   };
 
   const allSelected = selectable && links.length > 0 && links.every(l => selectedIds!.has(l.id));
@@ -180,6 +206,9 @@ export function LinkTable({
               <th className="px-4 py-3 text-center text-xs font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wider w-24">
                 Status
               </th>
+              <th className="w-12 px-2 py-3">
+                <span className="sr-only">Actions</span>
+              </th>
             </tr>
           </thead>
           <tbody className="surface-table divide-y divide-gray-200 dark:divide-gray-700">
@@ -221,28 +250,6 @@ export function LinkTable({
                       >
                         <Copy className="h-4 w-4" />
                       </button>
-                      <a
-                        href={getShortUrl(link)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        className="text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 flex-shrink-0"
-                        title="Open link"
-                      >
-                        <ExternalLink className="h-4 w-4" />
-                      </a>
-                      {onViewAnalytics && (
-                        <button
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onViewAnalytics(link);
-                          }}
-                          className="text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 flex-shrink-0"
-                          title="View analytics"
-                        >
-                          <BarChart3 className="h-4 w-4" />
-                        </button>
-                      )}
                       {copiedLink === link.short_code && (
                         <span className="text-xs text-green-600 flex-shrink-0">Copied!</span>
                       )}
@@ -284,6 +291,9 @@ export function LinkTable({
                         )
                       )}
                     </div>
+                  </td>
+                  <td className="w-12 px-2 py-3 text-right" onClick={(e) => e.stopPropagation()}>
+                    <LinkRowMenu items={menuItems(link)} label={`Actions for ${link.title || link.short_code}`} />
                   </td>
                 </tr>
               );

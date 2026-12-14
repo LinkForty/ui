@@ -514,7 +514,7 @@ function QRSection({
   if (customLogoKey) logoOptions.push({ value: 'custom', label: 'This link’s logo' });
 
   return (
-    <div className="surface-popover rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
+    <div data-link-detail-section="qr" className="surface-popover rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
       <SectionHeader title="QR Code" />
       <div className="p-6 space-y-4">
         {/* Preview */}
