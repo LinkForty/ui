@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.7.1] - 2026-12-14
+
+### Changed
+
+- `CreateLinkModal` and `EditLinkModal` ease in when they open: the panel fades in while moving 12px down into its centered position (220ms), and the backdrop fades in (180ms). They close immediately, as before. The animations are the `animate-modal-in` and `animate-backdrop-in` classes, and the bundled stylesheet defines them. A host that builds with its own Tailwind config needs the same `modal-in` and `backdrop-in` keyframes for the entrance to show; without them the modals appear at once.
+
 ## [3.7.0] - 2026-12-11
 
 ### Added
