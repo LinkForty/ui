@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.7.2] - 2026-12-26
+
+### Fixed
+
+- Toasts stay fully on screen on narrow viewports, with the same margin on both sides, and wrap a long word without spaces. From 640px up they keep their place at the top right, at most 448px wide.
+- The empty area beside and between toasts lets clicks through to the page.
+
 ## [3.7.1] - 2026-12-14
 
 ### Changed

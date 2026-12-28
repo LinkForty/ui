@@ -54,7 +54,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {children}
       {/* Toast Container */}
       {createPortal(
-        <div className="fixed top-4 right-4 z-50 space-y-4">
+        <div className="fixed left-4 right-4 top-4 z-50 space-y-4 pointer-events-none sm:left-auto">
           {toasts.map((toast) => (
             <ToastItem key={toast.id} toast={toast} onClose={removeToast} />
           ))}

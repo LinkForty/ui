@@ -55,7 +55,7 @@ export function ToastItem({ toast, onClose }: ToastProps) {
 
   return (
     <div
-      className={`max-w-md w-full shadow-lg rounded-lg pointer-events-auto border ${colors[toast.type]} animate-slide-in`}
+      className={`ml-auto max-w-md w-full shadow-lg rounded-lg pointer-events-auto border ${colors[toast.type]} animate-slide-in`}
       onClick={stopClickPropagation}
     >
       <div className="p-4">
