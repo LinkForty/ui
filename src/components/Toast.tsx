@@ -61,17 +61,19 @@ export function ToastItem({ toast, onClose }: ToastProps) {
       <div className="p-4">
         <div className="flex items-start gap-3">
           <div className="flex-shrink-0">
-            <Icon className={`h-5 w-5 ${iconColors[toast.type]}`} />
+            <Icon className={`h-5 w-5 ${iconColors[toast.type]}`} aria-hidden="true" />
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-sm font-medium break-words">{toast.message}</p>
           </div>
           <div className="flex-shrink-0">
             <button
+              type="button"
+              aria-label="Dismiss notification"
               onClick={handleClose}
               className="inline-flex text-gray-400 hover:text-gray-500 focus:outline-none"
             >
-              <X className="h-4 w-4" />
+              <X className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
         </div>

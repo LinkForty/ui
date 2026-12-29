@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.7.3] - 2026-12-27
+
+### Fixed
+
+- Screen readers announce a toast's message when it appears: the toast container is a polite live region that is on the page before the first toast.
+- The toast close button is named "Dismiss notification", and the toast's icons are hidden from screen readers.
+
 ## [3.7.2] - 2026-12-26
 
 ### Fixed

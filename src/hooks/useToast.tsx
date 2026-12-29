@@ -52,9 +52,13 @@ export function ToastProvider({ children }: { children: ReactNode }) {
   return (
     <ToastContext.Provider value={{ showToast, success, error, warning, info }}>
       {children}
-      {/* Toast Container */}
+      {/* Toast container. Always on the page: a live region has to exist before
+          its content changes for screen readers to announce it reliably. */}
       {createPortal(
-        <div className="fixed left-4 right-4 top-4 z-50 space-y-4 pointer-events-none sm:left-auto">
+        <div
+          aria-live="polite"
+          className="fixed left-4 right-4 top-4 z-50 space-y-4 pointer-events-none sm:left-auto"
+        >
           {toasts.map((toast) => (
             <ToastItem key={toast.id} toast={toast} onClose={removeToast} />
           ))}
