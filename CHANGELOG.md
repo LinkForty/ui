@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.7.4] - 2026-12-29
+
+### Fixed
+
+- `LinkDetail`'s panels take their border color from `--color-popover-border`, through `.surface-popover`, so their outlines follow the host's color theme. The bundled stylesheet has light and dark fallbacks when the variable isn't set. A host that defines its own `.surface-popover` without the bundled stylesheet needs a `border-color` in it.
+
 ## [3.7.3] - 2026-12-27
 
 ### Fixed

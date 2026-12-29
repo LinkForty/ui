@@ -248,7 +248,7 @@ function LaunchpadSection({
   const storeTaps = stats ? stats.ctaIos + stats.ctaAndroid : 0;
 
   return (
-    <div className="surface-popover rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden" data-testid="launchpad-funnel">
+    <div className="surface-popover rounded-lg border overflow-hidden" data-testid="launchpad-funnel">
       <div className="surface-table-header flex items-center justify-between gap-3 px-6 py-2 border-b border-gray-200 dark:border-gray-700">
         <span className="font-semibold text-sm text-gray-700 dark:text-gray-300">Launchpad</span>
         <label className="flex items-center gap-2 text-xs font-normal text-gray-500 dark:text-gray-400">
@@ -514,7 +514,7 @@ function QRSection({
   if (customLogoKey) logoOptions.push({ value: 'custom', label: 'This link’s logo' });
 
   return (
-    <div data-link-detail-section="qr" className="surface-popover rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
+    <div data-link-detail-section="qr" className="surface-popover rounded-lg border overflow-hidden">
       <SectionHeader title="QR Code" />
       <div className="p-6 space-y-4">
         {/* Preview */}
@@ -809,7 +809,7 @@ export function LinkDetail({
   return (
     <div className="space-y-4">
       {/* Basic Information */}
-      <div className="surface-popover rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
+      <div className="surface-popover rounded-lg border overflow-hidden">
         <SectionHeader title="Basic Information" />
         <div className="divide-y divide-gray-100 dark:divide-gray-700">
           <InfoRow label="Short Code ID">
@@ -862,7 +862,7 @@ export function LinkDetail({
       {fetchLaunchpadStats && <LaunchpadSection link={link} fetchStats={fetchLaunchpadStats} />}
 
       {/* Campaign Parameters */}
-      <div className="surface-popover rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
+      <div className="surface-popover rounded-lg border overflow-hidden">
         <SectionHeader title="Campaign Parameters" />
         {hasUtm ? (
           <div className="divide-y divide-gray-100 dark:divide-gray-700">
@@ -879,7 +879,7 @@ export function LinkDetail({
 
       {/* Template Info */}
       {link.template_id && (
-        <div className="surface-popover rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
+        <div className="surface-popover rounded-lg border overflow-hidden">
           <SectionHeader title="Template Info" />
           <div className="divide-y divide-gray-100 dark:divide-gray-700">
             {link.template_name && (
@@ -901,7 +901,7 @@ export function LinkDetail({
 
       {/* Project Info */}
       {link.project_id && (
-        <div className="surface-popover rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
+        <div className="surface-popover rounded-lg border overflow-hidden">
           <SectionHeader title="Project Info" />
           <div className="divide-y divide-gray-100 dark:divide-gray-700">
             {link.project_name && (
@@ -926,7 +926,7 @@ export function LinkDetail({
       />
 
       {/* Deep Link Info */}
-      <div className="surface-popover rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
+      <div className="surface-popover rounded-lg border overflow-hidden">
         <SectionHeader title="Deep Link Info" />
         {hasDeepLink ? (
           <div className="divide-y divide-gray-100 dark:divide-gray-700">
@@ -957,7 +957,7 @@ export function LinkDetail({
       </div>
 
       {/* Fallback Paths */}
-      <div className="surface-popover rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
+      <div className="surface-popover rounded-lg border overflow-hidden">
         <SectionHeader title="Fallback Paths" />
         {hasFallbacks ? (
           <div className="divide-y divide-gray-100 dark:divide-gray-700">
@@ -1007,7 +1007,7 @@ export function LinkDetail({
       </div>
 
       {/* Targeting Rules */}
-      <div className="surface-popover rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden">
+      <div className="surface-popover rounded-lg border overflow-hidden">
         <SectionHeader title="Targeting Rules" />
         {hasTargeting ? (
           <div className="divide-y divide-gray-100 dark:divide-gray-700">
