@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.7.5] - 2026-12-30
+
+### Fixed
+
+- The X button of `CreateLinkModal` and `EditLinkModal` is named "Close" for screen readers, and its icon is hidden from them.
+
 ## [3.7.4] - 2026-12-29
 
 ### Fixed
