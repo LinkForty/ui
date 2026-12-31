@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.7.7] - 2026-12-31
+
+### Fixed
+
+- `LinkTable` scrolls sideways inside its own box on narrow viewports, and the page around it stays put. The heading of its last column, for screen readers only, is clipped with the rest of the table.
+
 ## [3.7.6] - 2026-12-30
 
 ### Fixed

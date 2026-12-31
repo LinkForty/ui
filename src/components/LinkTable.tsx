@@ -151,7 +151,8 @@ export function LinkTable({
 
   return (
     <div className="surface-table shadow rounded-lg">
-      <div className="overflow-x-auto">
+      {/* `relative` lets this box clip the absolutely positioned screen-reader heading of the last column. */}
+      <div className="relative overflow-x-auto">
         <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
           <thead className="surface-table-header">
             <tr>
