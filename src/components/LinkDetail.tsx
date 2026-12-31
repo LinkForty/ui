@@ -136,7 +136,7 @@ function CopyButton({ value }: { value: string }) {
 
 function SectionHeader({ title }: { title: string }) {
   return (
-    <div className="surface-table-header border-b border-gray-200 dark:border-gray-700 px-6 py-3 font-semibold text-sm text-gray-700 dark:text-gray-300">
+    <div className="surface-table-header border-b border-themed px-6 py-3 font-semibold text-sm text-gray-700 dark:text-gray-300">
       {title}
     </div>
   );
@@ -249,7 +249,7 @@ function LaunchpadSection({
 
   return (
     <div className="surface-popover rounded-lg border overflow-hidden" data-testid="launchpad-funnel">
-      <div className="surface-table-header flex items-center justify-between gap-3 px-6 py-2 border-b border-gray-200 dark:border-gray-700">
+      <div className="surface-table-header flex items-center justify-between gap-3 px-6 py-2 border-b border-themed">
         <span className="font-semibold text-sm text-gray-700 dark:text-gray-300">Launchpad</span>
         <label className="flex items-center gap-2 text-xs font-normal text-gray-500 dark:text-gray-400">
           <span>Period</span>
@@ -811,7 +811,7 @@ export function LinkDetail({
       {/* Basic Information */}
       <div className="surface-popover rounded-lg border overflow-hidden">
         <SectionHeader title="Basic Information" />
-        <div className="divide-y divide-gray-100 dark:divide-gray-700">
+        <div className="divide-y divide-themed">
           <InfoRow label="Short Code ID">
             <span className="font-mono text-xs bg-black/5 dark:bg-white/10 px-1.5 py-0.5 rounded">
               {link.short_code}
@@ -865,7 +865,7 @@ export function LinkDetail({
       <div className="surface-popover rounded-lg border overflow-hidden">
         <SectionHeader title="Campaign Parameters" />
         {hasUtm ? (
-          <div className="divide-y divide-gray-100 dark:divide-gray-700">
+          <div className="divide-y divide-themed">
             {utm?.source && <InfoRow label="UTM Source">{renderUtmValue ? renderUtmValue('source', utm.source) : utm.source}</InfoRow>}
             {utm?.medium && <InfoRow label="UTM Medium">{renderUtmValue ? renderUtmValue('medium', utm.medium) : utm.medium}</InfoRow>}
             {utm?.campaign && <InfoRow label="UTM Campaign">{renderUtmValue ? renderUtmValue('campaign', utm.campaign) : utm.campaign}</InfoRow>}
@@ -881,7 +881,7 @@ export function LinkDetail({
       {link.template_id && (
         <div className="surface-popover rounded-lg border overflow-hidden">
           <SectionHeader title="Template Info" />
-          <div className="divide-y divide-gray-100 dark:divide-gray-700">
+          <div className="divide-y divide-themed">
             {link.template_name && (
               <InfoRow label="Template Name">{link.template_name}</InfoRow>
             )}
@@ -903,7 +903,7 @@ export function LinkDetail({
       {link.project_id && (
         <div className="surface-popover rounded-lg border overflow-hidden">
           <SectionHeader title="Project Info" />
-          <div className="divide-y divide-gray-100 dark:divide-gray-700">
+          <div className="divide-y divide-themed">
             {link.project_name && (
               <InfoRow label="Project Name">{link.project_name}</InfoRow>
             )}
@@ -929,7 +929,7 @@ export function LinkDetail({
       <div className="surface-popover rounded-lg border overflow-hidden">
         <SectionHeader title="Deep Link Info" />
         {hasDeepLink ? (
-          <div className="divide-y divide-gray-100 dark:divide-gray-700">
+          <div className="divide-y divide-themed">
             {link.app_scheme && <InfoRow label="App Scheme"><span className="font-mono text-xs">{link.app_scheme}</span></InfoRow>}
             {link.deep_link_path && <InfoRow label="Deep Link Path"><span className="font-mono text-xs">{link.deep_link_path}</span></InfoRow>}
             {link.ios_universal_link && <InfoRow label="iOS Universal Link"><span className="font-mono text-xs break-all">{link.ios_universal_link}</span></InfoRow>}
@@ -941,7 +941,7 @@ export function LinkDetail({
                   Deep Link Parameters
                 </span>
                 <div className="relative">
-                  <pre className="text-xs font-mono bg-black/5 dark:bg-white/10 rounded p-3 overflow-x-auto max-h-48 text-gray-800 dark:text-gray-200 border border-gray-200 dark:border-gray-700">
+                  <pre className="text-xs font-mono bg-black/5 dark:bg-white/10 rounded p-3 overflow-x-auto max-h-48 text-gray-800 dark:text-gray-200 border border-themed">
                     {JSON.stringify(link.deep_link_parameters, null, 2)}
                   </pre>
                   <div className="absolute top-2 right-2">
@@ -960,7 +960,7 @@ export function LinkDetail({
       <div className="surface-popover rounded-lg border overflow-hidden">
         <SectionHeader title="Fallback Paths" />
         {hasFallbacks ? (
-          <div className="divide-y divide-gray-100 dark:divide-gray-700">
+          <div className="divide-y divide-themed">
             {link.ios_app_store_url && (
               <InfoRow label="iOS">
                 <a
@@ -1010,7 +1010,7 @@ export function LinkDetail({
       <div className="surface-popover rounded-lg border overflow-hidden">
         <SectionHeader title="Targeting Rules" />
         {hasTargeting ? (
-          <div className="divide-y divide-gray-100 dark:divide-gray-700">
+          <div className="divide-y divide-themed">
             <InfoRow label="Target Countries">
               {(link.targeting_rules!.countries?.length ?? 0) > 0 ? (
                 <span className="text-xs text-gray-800 dark:text-gray-200">

@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.7.6] - 2026-12-30
+
+### Fixed
+
+- The lines inside `LinkDetail`'s panels (under the headers, between rows, and around the deep link parameters) take their color from `--color-popover-border`, through `.border-themed` and the new `.divide-themed`, so they follow the host's color theme like the panels' outlines. The bundled stylesheet has light and dark fallbacks when the variable isn't set. A host without the bundled stylesheet must define both classes.
+
 ## [3.7.5] - 2026-12-30
 
 ### Fixed
