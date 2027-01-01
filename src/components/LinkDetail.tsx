@@ -793,14 +793,14 @@ export function LinkDetail({
       return (
         <button
           onClick={() => onNavigate(path)}
-          className="text-brand hover:text-brand-dark text-xs font-medium"
+          className="text-brand hover:text-brand-dark dark:hover:text-brand-light text-xs font-medium"
         >
           {label}
         </button>
       );
     }
     return (
-      <a href={path} className="text-brand hover:text-brand-dark text-xs font-medium">
+      <a href={path} className="text-brand hover:text-brand-dark dark:hover:text-brand-light text-xs font-medium">
         {label}
       </a>
     );
@@ -967,7 +967,7 @@ export function LinkDetail({
                   href={link.ios_app_store_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-brand hover:text-brand-dark text-xs flex items-center gap-1 break-all"
+                  className="text-brand hover:text-brand-dark dark:hover:text-brand-light text-xs flex items-center gap-1 break-all"
                 >
                   {link.ios_app_store_url}
                   <ExternalLink className="h-3 w-3 flex-shrink-0" />
@@ -980,7 +980,7 @@ export function LinkDetail({
                   href={link.android_app_store_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-brand hover:text-brand-dark text-xs flex items-center gap-1 break-all"
+                  className="text-brand hover:text-brand-dark dark:hover:text-brand-light text-xs flex items-center gap-1 break-all"
                 >
                   {link.android_app_store_url}
                   <ExternalLink className="h-3 w-3 flex-shrink-0" />
@@ -993,7 +993,7 @@ export function LinkDetail({
                   href={link.web_fallback_url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-brand hover:text-brand-dark text-xs flex items-center gap-1 break-all"
+                  className="text-brand hover:text-brand-dark dark:hover:text-brand-light text-xs flex items-center gap-1 break-all"
                 >
                   {link.web_fallback_url}
                   <ExternalLink className="h-3 w-3 flex-shrink-0" />

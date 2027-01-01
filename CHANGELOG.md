@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.7.8] - 2026-12-31
+
+### Fixed
+
+- The links in `LinkDetail` lighten on hover in dark mode, to `brand-light`, so they stay readable against the panel. In light mode they still darken.
+
 ## [3.7.7] - 2026-12-31
 
 ### Fixed
